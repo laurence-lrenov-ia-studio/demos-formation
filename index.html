@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#222b32">
+<title>L'Rénov IA Studio · Créez vos applications métier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Montserrat:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#222b32; --dark2:#1b232a; --panel:#2a343c; --line:rgba(242,234,216,.13);
+  --gold:#d4893a; --gold2:#e8aa5c; --cream:#f2ead8; --white:#faf8f4;
+  --mute:rgba(242,234,216,.62); --mute2:rgba(242,234,216,.42);
+  --font:"Manrope",system-ui,sans-serif; --display:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--dark);color:var(--cream);line-height:1.55;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 500px at 88% -8%,rgba(212,137,58,.16),transparent 60%),
+                   radial-gradient(800px 460px at -5% 108%,rgba(212,137,58,.08),transparent 55%)}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.svi{width:1em;height:1em;display:inline-block;vertical-align:-.14em;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.wrap{width:min(1080px,100%);margin:0 auto;padding:0 clamp(18px,5vw,34px)}
+
+/* topbar */
+.top{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.logo{display:flex;align-items:center;gap:11px}
+.logo .lm{height:42px;min-width:42px;display:inline-flex;align-items:center;flex:0 0 auto}
+.logo .lm img{height:42px;width:auto;max-width:190px;object-fit:contain;display:block}
+.logo .lm-ph{display:none;width:42px;height:42px;border-radius:11px;border:1.5px dashed var(--line);place-items:center;color:var(--mute2);font-size:9px;font-weight:800;letter-spacing:1px}
+.logo b{font-family:var(--display);font-weight:800;font-size:16px;letter-spacing:-.3px;color:var(--white)}
+.logo b span{color:var(--gold2)}
+.logo .sub{font-size:11px;color:var(--mute);font-weight:600;letter-spacing:.3px}
+.top .badge{font-size:10.5px;font-weight:800;letter-spacing:1.5px;color:var(--gold2);border:1px solid var(--line);padding:6px 12px;border-radius:20px}
+
+/* hero */
+.hero{padding:clamp(34px,7vw,68px) 0 clamp(26px,5vw,44px);text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:2px;
+  text-transform:uppercase;color:var(--gold2);margin-bottom:20px}
+.eyebrow::before,.eyebrow::after{content:"";width:26px;height:1px;background:var(--gold);opacity:.5}
+.hero h1{font-family:var(--display);font-size:clamp(32px,6vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.03em;color:var(--white);max-width:14ch;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--gold2)}
+.hero .lead{font-size:clamp(15px,2.2vw,18px);color:var(--mute);max-width:62ch;margin:20px auto 0;font-weight:500}
+
+/* demos */
+.demos-lab{text-align:center;font-size:11.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mute2);margin:8px 0 18px}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+@media(max-width:740px){.demos{grid-template-columns:1fr}}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .18s,border-color .18s,box-shadow .18s}
+.demo:hover{transform:translateY(-4px);border-color:rgba(212,137,58,.5);box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.demo-top{padding:24px 24px 20px;position:relative;overflow:hidden;background:linear-gradient(125deg,#16242e,#22323d)}
+.demo-top.bizz{background:linear-gradient(125deg,#16242e,#22323d)}
+.demo-top.sport{background:linear-gradient(125deg,#16242e,#1d3340)}
+.demo-top::after{content:"";position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,137,58,.22),transparent 70%)}
+.wordmark{font-family:var(--display);font-weight:900;font-size:30px;letter-spacing:-1px;color:#fff;position:relative;z-index:1}
+.wordmark .p{color:var(--gold2)}
+.demo-kind{position:relative;z-index:1;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,.55);margin-top:4px}
+.demo-body{padding:22px 24px 24px;flex:1;display:flex;flex-direction:column}
+.demo-body h3{font-family:var(--display);font-size:17px;font-weight:700;color:var(--white);margin-bottom:8px}
+.demo-body p{font-size:13.5px;color:var(--mute);line-height:1.55;margin-bottom:16px}
+.feats{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
+.feat{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--cream)}
+.feat .svi{width:16px;height:16px;color:var(--gold);flex-shrink:0;margin-top:2px}
+.demo-cta{margin-top:auto}
+.demo-cta a{display:flex;align-items:center;justify-content:center;gap:9px;padding:14px;border-radius:12px;
+  font-weight:700;font-size:14.5px;background:var(--gold);color:var(--dark);transition:background .15s,gap .15s}
+.demo-cta a:hover{background:var(--gold2);gap:13px}
+.demo-cta a .svi{width:17px;height:17px}
+
+/* formation */
+.form-sec{margin:clamp(40px,7vw,68px) 0 0;padding:clamp(28px,4vw,40px);background:var(--dark2);border:1px solid var(--line);border-radius:22px}
+.form-sec .ft{text-align:center;max-width:60ch;margin:0 auto clamp(24px,4vw,34px)}
+.form-sec .ft h2{font-family:var(--display);font-size:clamp(22px,3.5vw,30px);font-weight:800;color:var(--white);letter-spacing:-.02em}
+.form-sec .ft p{font-size:14.5px;color:var(--mute);margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:740px){.steps{grid-template-columns:1fr}}
+.step{text-align:center;padding:8px}
+.step .si{width:54px;height:54px;border-radius:15px;margin:0 auto 14px;display:grid;place-items:center;
+  background:rgba(212,137,58,.13);border:1px solid var(--line)}
+.step .si .svi{width:24px;height:24px;color:var(--gold2)}
+.step .num{font-family:var(--display);font-size:12px;font-weight:800;color:var(--gold);letter-spacing:1px}
+.step h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--white);margin:4px 0 6px}
+.step p{font-size:13px;color:var(--mute);line-height:1.5}
+
+/* footer */
+.foot{padding:clamp(32px,5vw,52px) 0 36px;text-align:center}
+.foot .fl{font-family:var(--display);font-weight:800;font-size:15px;color:var(--white)}
+.foot .fl span{color:var(--gold2)}
+.foot .fm{font-size:12px;color:var(--mute2);margin-top:8px;font-weight:600}
+.foot .demo-badge{display:inline-block;font-size:10px;font-weight:800;letter-spacing:1.4px;color:var(--gold2);
+  background:rgba(212,137,58,.12);border:1px solid var(--line);padding:4px 10px;border-radius:20px;margin-bottom:12px}
+
+.fadein{animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="ic-dot" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.3L19 7"/></symbol>
+<symbol id="ic-learn" viewBox="0 0 24 24"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10.5V15c0 1.5 2.5 3 5 3s5-1.5 5-3v-4.5"/><path d="M21 8v6"/></symbol>
+<symbol id="ic-build" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5"/><path d="M15 7l5 5-5 5"/></symbol>
+<symbol id="ic-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1-2 5-2 5s4-.5 5-2"/><path d="M9 13a14 14 0 018-9c2 0 3 1 3 3a14 14 0 01-9 8z"/><path d="M9 13l-2-2M11 15l2 2"/><circle cx="14.5" cy="9.5" r="1.4"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">
+      <!-- LOGO : dépose ton PNG nommé logo.png dans ce repo, OU remplace src ci-dessous par l'URL complète du logo dans ton autre repo -->
+      <span class="lm">
+        <img src="logo.png" alt="L'Rénov IA Studio" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
+        <span class="lm-ph">LOGO</span>
+      </span>
+      <div><b>L'Rénov <span>IA</span> Studio</b><div class="sub">Conseil & formation en IA appliquée</div></div>
+    </div>
+    <span class="badge">DÉMONSTRATION</span>
+  </header>
+
+  <section class="hero fadein">
+    <div class="eyebrow">Formation · applications métier</div>
+    <h1>Voici ce que vous saurez <em>créer</em>.</h1>
+    <p class="lead">Deux applications réelles, entièrement manipulables. C'est exactement le type d'outil que vous serez capable de concevoir à l'issue de la formation — accompagné pas à pas, sans écrire une ligne de code au départ.</p>
+  </section>
+
+  <div class="demos-lab">Choisissez une démo à explorer</div>
+  <section class="demos" id="demos"></section>
+
+  <section class="form-sec fadein">
+    <div class="ft">
+      <h2>De l'idée à l'application en ligne</h2>
+      <p>La formation vous emmène de zéro jusqu'à une appli comme celles-ci, prête à partager. Pas besoin d'être développeur pour commencer.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="si"><svg class="svi"><use href="#ic-learn"/></svg></div><div class="num">ÉTAPE 1</div><h4>Vous apprenez la méthode</h4><p>Cadrer un besoin métier et le traduire en une interface claire et utile.</p></div>
+      <div class="step"><div class="si"><svg class="svi"><use href="#ic-build"/></svg></div><div class="num">ÉTAPE 2</div><h4>Vous construisez votre outil</h4><p>Avec l'IA comme copilote, vous montez votre application pas à pas.</p></div>
+      <div class="step"><div class="si"><svg class="svi"><use href="#ic-rocket"/></svg></div><div class="num">ÉTAPE 3</div><h4>Vous la mettez en ligne</h4><p>Un lien à partager, hébergé gratuitement, accessible sur tous les écrans.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="demo-badge">MODE DÉMO · DONNÉES FICTIVES</div>
+    <div class="fl">L'Rénov <span>IA</span> Studio</div>
+    <div class="fm">Applications de démonstration · aucun club ou réseau réel connecté</div>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   POUR AJOUTER UNE DÉMO : copie un bloc ci-dessous et adapte.
+   - mark  : le nom court (le "+" est ajouté automatiquement)
+   - kind  : le type de structure
+   - title / desc : accroche
+   - feats : 2 ou 3 points clés
+   - url   : l'adresse de la démo en ligne
+   Rien d'autre à toucher : la carte s'habille toute seule.
+   ============================================================ */
+const DEMOS=[
+ {mark:'BIZZ', kind:"Réseau d'affaires",
+  title:"Animer un club d'entrepreneurs en direct",
+  desc:"Une appli qui se pilote pendant la réunion : on pointe, on met à l'honneur, on chronomètre, on projette.",
+  feats:["Annuaire, présences et stars du jour","Tour de présentation chronométré","Mode projection grand écran + QR"],
+  url:"https://laurence-lrenov-ia-studio.github.io/bizz-plus-demo/"},
+
+ {mark:'SPORT', kind:"Club sportif",
+  title:"Gérer tout un club dans une interface",
+  desc:"Quatre espaces réunis : le licencié, le coach, le bureau et les partenaires, avec sponsors et communication.",
+  feats:["Portails licencié, coach et administration","Présences, documents et planning","Espace sponsors et partenaires"],
+  url:"https://laurence-lrenov-ia-studio.github.io/sport--demo/"},
+];
+
+const _dot='<svg class="svi"><use href="#ic-dot"/></svg>';
+const _arr='<svg class="svi"><use href="#ic-arrow"/></svg>';
+document.getElementById('demos').innerHTML=DEMOS.map(d=>`
+  <article class="demo fadein">
+    <div class="demo-top"><div class="wordmark">${d.mark}<span class="p">+</span></div><div class="demo-kind">${d.kind}</div></div>
+    <div class="demo-body">
+      <h3>${d.title}</h3><p>${d.desc}</p>
+      <div class="feats">${d.feats.map(f=>'<div class="feat">'+_dot+f+'</div>').join('')}</div>
+      <div class="demo-cta"><a href="${d.url}">Ouvrir la démo${_arr}</a></div>
+    </div>
+  </article>`).join('');
+</script>
+</body>
+</html>
